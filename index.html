@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyen Tien Manh, Unity developer</title>
+<meta name="description" content="Nguyen Tien Manh is a Unity developer in Hanoi who makes puzzle and card games for phones.">
+<style>
+@font-face{font-family:"Be Vietnam Pro";font-weight:400;font-display:swap;src:url(font/be-vietnam-pro-400.woff2) format("woff2")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:600;font-display:swap;src:url(font/be-vietnam-pro-600.woff2) format("woff2")}
+:root{color-scheme:light;--pad:clamp(18px,4vw,56px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#1a1a1a;font:400 16px/1.6 "Be Vietnam Pro","Segoe UI",sans-serif}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,h3{font-weight:600;line-height:1.2}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+img{display:block;max-width:100%}
+
+.top{background:#171717;color:#f4f4f4;padding:var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:40px 64px;align-items:center}
+h1{font-size:clamp(46px,7.4vw,104px);line-height:.98;letter-spacing:-.035em}
+.top p{max-width:56ch;margin-top:14px}
+.top .job{margin:16px 0 28px;font-size:20px}
+
+/* Small matching game: every tile is one of the published games */
+.play{width:100%;max-width:560px;justify-self:end}
+.board{position:relative;aspect-ratio:5/3.1}
+.tile{position:absolute;width:19%;padding:0;border:0;background:none;color:#fff;cursor:pointer;border-radius:18%;box-shadow:0 5px 0 #cfc8b8,0 8px 10px #0008}
+.tile img,.tray img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18%;background:#fff}
+.tile:disabled{cursor:default;box-shadow:0 5px 0 #57544d}
+.tile:disabled img{filter:brightness(.42)}
+.tray{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:22px;padding:8px;background:#2b2b2b;border-radius:10px}
+.tray span{aspect-ratio:1;border-radius:18%;background:#1d1d1d}
+.top .say{font-size:15px}
+.say button{font:inherit;color:inherit;background:none;border:0;padding:8px 4px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* Featured games: each block takes its colour from the game itself */
+.games{display:grid;grid-template-columns:1fr 1fr}
+.game{padding:var(--pad);display:flex;flex-direction:column;gap:32px;justify-content:space-between}
+.game h2{font-size:24px}
+.game .meta{margin-top:4px}
+.game .about{margin-top:16px}
+.game ul{padding-left:18px;margin-top:10px}
+.game li{margin-top:6px}
+.go{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:16px}
+.go a{padding:6px 0}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.shots img{width:100%;height:auto;border-radius:4px}
+.lead{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.6fr;gap:40px;align-items:start}
+.lead h2{font-size:34px}
+.lead .shots{gap:16px}
+
+.rest{padding:var(--pad)}
+.rest h2{font-size:24px;margin-bottom:20px}
+table{width:100%;border-collapse:collapse}
+th{font-weight:400;color:#555;text-align:left;font-size:14px;padding:0 20px 8px 0}
+td{border-top:1px solid #ddd;padding:12px 20px 12px 0;vertical-align:top}
+td:first-child{width:52%}
+.name{display:grid;grid-template-columns:44px 1fr;gap:14px}
+.name img{width:44px;height:44px;border-radius:8px}
+.name a{font-weight:600}
+.name p{color:#555;font-size:15px}
+.name p a{font-weight:400}
+.num{white-space:nowrap}
+
+.jobs{padding:0 var(--pad) var(--pad)}
+.jobs h2{font-size:24px;margin-bottom:20px}
+.row{display:grid;grid-template-columns:1fr 2.6fr;gap:6px 40px;border-top:1px solid #ddd;padding:20px 0}
+.row h3{font-size:18px}
+.row ul{padding-left:18px;margin-top:8px;max-width:70ch}
+.row li{margin-top:5px}
+.when-at{color:#555}
+footer{padding:28px var(--pad);border-top:1px solid #ddd}
+
+@media(max-width:860px){
+ .top,.lead,.row{grid-template-columns:1fr}
+ .games{grid-template-columns:1fr}
+ .play{justify-self:start}
+ .lead{gap:32px}.lead h2{font-size:27px}.lead .shots{gap:10px}
+}
+@media(max-width:640px){
+ thead{display:none}
+ table,tbody{display:block}
+ tr{display:flex;flex-wrap:wrap;gap:2px 14px;border-top:1px solid #ddd;padding:14px 0}
+ td{border:0;padding:0;font-size:14px;color:#555}
+ td:first-child{width:100%;font-size:16px;color:inherit}
+ td:nth-child(2){margin-left:58px}
+ .when{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <div>
+  <h1>Nguyen Tien Manh</h1>
+  <p class="job">Unity developer, Hanoi</p>
+  <p>For the past three years I have been making puzzle and card games for phones: solitaire, mahjong, tile matching, word games. There are fifteen of them on this page.</p>
+  <p>I was the key developer on thirteen, which together have passed 1.8 million downloads on Google Play. On the other two, Tap Escape and Tap Away, I was in a support role. Each has more than a million downloads.</p>
+  <p><a href="mailto:manhbkznguyen@gmail.com">manhbkznguyen@gmail.com</a></p>
+ </div>
+ <div class="play">
+  <div class="board" id="board"></div>
+  <div class="tray" id="tray"></div>
+  <p class="say"><span id="say" aria-live="polite"></span> <button id="again" type="button">Start over</button></p>
+ </div>
+</header>
+<main>
+<div class="games" id="featured"></div>
+<section class="rest">
+ <h2>Other games</h2>
+ <table><thead><tr><th>Game</th><th>Made with</th><th>My role</th><th>Downloads</th><th>Last update</th></tr></thead><tbody id="rest"></tbody></table>
+</section>
+<section class="jobs">
+ <h2>Where I have worked</h2>
+ <div class="row"><p class="when-at">April 2024 to now</p><div><h3>DKTECH GLOBAL, developer</h3><ul>
+  <li>Build UI systems and player interactions from game design specs, and suggest gameplay and UX ideas in design reviews</li>
+  <li>Integrate AdMob, Firebase and in-app purchases</li>
+  <li>Profile games with Unity Profiler and optimize CPU use, memory and draw calls</li></ul></div></div>
+ <div class="row"><p class="when-at">December 2023 to April 2024</p><div><h3>MobiOne Studio, Unity intern</h3><ul>
+  <li>Fixed bugs and improved existing game features</li>
+  <li>Wrote gameplay logic and interactions with Unity's core components</li></ul></div></div>
+ <div class="row"><p class="when-at">2018 to 2022</p><div><h3>Hanoi University of Industry</h3><p>Engineer degree in software engineering</p></div></div>
+ <div class="row"><p class="when-at">Tools</p><p>Unity, C#, Flutter, Java, DOTween, Frame Debugger, Sprite Atlas, Git, Sourcetree, Logcat</p></div>
+</section>
+</main>
+<footer><p>Email me at <a href="mailto:manhbkznguyen@gmail.com">manhbkznguyen@gmail.com</a></p></footer>
+<script>
+// Edit games here. "updated" is the last store update; games are listed newest first.
+// g: 'featured' (large block), 'unity' or 'flutter' (table). Optional: did (list), yt (YouTube id), ios (App Store link).
+const GAMES=[
+{g:'featured',id:'com.tile.triple.match.puzzle.game',updated:'2026-12-04',name:'Tile Triple: Match Puzzle Game',dl:'100K+',role:'Key developer',yt:'9-Ms9TQZhao',about:'Match-3 tile puzzle with a 7-slot tray and layered boards.',did:['Built the core loop: tile selection, 7-slot tray, triple matching, and win/lose conditions','Implemented tap input and blocked-tile detection for layered boards','Added boosters and combo effects']},
+{g:'featured',id:'com.solitarie.classic.card.master.klondike',updated:'2026-12-23',name:'Solitaire: Classic Card Master',dl:'100K+',role:'Key developer',yt:'9xSff9L0o3M',about:'Classic Klondike Solitaire with customizable themes.',did:['Built Klondike gameplay with drag-and-drop card movement and rule validation','Built the game UI and the Undo, Hint, and Auto-complete features','Implemented customizable card faces, card backs, and backgrounds','Integrated ads and improved performance and stability']},
+{g:'featured',id:'com.word.connect.association.puzzle.game',updated:'2025-11-28',name:'Word Connect: Fun Association',dl:'10K+',role:'Key developer',about:'Word puzzle where players group related words by category.',did:['Implemented word-grouping and answer-validation logic','Built a level editor for creating and saving levels','Developed the UI and level data system']},
+{g:'unity',id:'com.tictactoe.xo.boardgame.puzzle',updated:'2025-10-10',name:'Tic Tac Toe: 2 Player XO Games',dl:'1M+',role:'Key developer',yt:'JA-xh_6OjJ4',about:'The classic X and O board game for playing with friends and family.'},
+{g:'featured',id:'com.battle67.tapchallenge.sixseven',updated:'2025-12-16',name:'67 Battle: Tap Challenge',dl:'500K+',role:'Key developer',about:'Fast 1v1 tapping battles against bosses.'},
+{g:'unity',id:'com.neo.arrows.escape.arrowout.puzzle.game',updated:'2026-12-03',name:'Tap Escape: Logic Puzzle',dl:'1M+',role:'Support developer',yt:'59OGao6TWiw',about:'Arrow-maze puzzle. I built the in-game shop, integrated in-app purchases, and fixed gameplay and animation bugs.'},
+{g:'unity',id:'com.arrows.escape.puzzle',updated:'2026-11-24',name:'Tap Away: Tap Puzzle Game',dl:'1M+',role:'Support developer',yt:'2NUPxhDn0VY',about:'Minimalist logic puzzle: tap arrows in the right order to clear the grid.'},
+{g:'featured',id:'com.mahoji.mahjong.tile.match',updated:'2026-12-23',name:'Mahjong Match Tile Puzzle Game',dl:'50K+',role:'Key developer',yt:'YYQUXvm4evg',about:'Mahjong Solitaire puzzle with layered boards and special tiles.',did:['Built the core tile-matching gameplay, including free-tile detection and tap input','Implemented Hint, Shuffle, face-down tiles, and frozen tiles','Integrated ads and improved performance and stability']},
+{g:'unity',id:'com.dkt.solitaire.klondike.classic.card.game',updated:'2026-11-11',name:'Solitaire: Klondike Classic',dl:'50K+',role:'Key developer',yt:'TgbwL485KFg',about:'Klondike Solitaire with large, easy-to-read cards.'},
+{g:'unity',id:'com.bamboo.mahjong.find.match.tiles',updated:'2026-11-16',name:'Mahjong: Find & Match Tiles',dl:'10K+',role:'Key developer',yt:'rQas91oeVDA',about:'Pair-matching puzzle with a four-slot tray.'},
+{g:'unity',id:'ios-solitaire',updated:'2025-11-18',icon:'img/ios-solitaire-icon.jpg',name:'Solitaire: Classic Card Games',role:'Key developer',stat:'iOS, rated 4.7',ios:'https://apps.apple.com/us/app/solitaire-classic-card-games/id6476273802',about:'Classic Solitaire for iPhone and iPad.'},
+{g:'flutter',id:'com.sudokuclassic.brainpuzzle.game',updated:'2026-11-09',name:'Sudoku Classic: Brain Puzzle',dl:'1K+',role:'Key developer',yt:'q7EPHWL3Ifo',about:'Classic and Killer Sudoku with daily challenges and six difficulty levels.'},
+{g:'flutter',id:'com.ratech.wordfillzy.fillwords',updated:'2026-10-29',name:'Word Fillzy: Fill the Words',dl:'1K+',role:'Key developer',about:'Find words and fill them into the grid along connected paths.'},
+{g:'flutter',id:'com.ratech.cryptogram.word.puzzle',updated:'2026-10-15',name:'Cipher Word: Cryptogram',dl:'1K+',role:'Key developer',about:'Decode numbered letters into meaningful phrases.'},
+{g:'flutter',id:'com.ratech.mathpuzzle.brain.game',updated:'2026-10-20',name:'Math Puzzle Grid: Brain Games',dl:'500+',role:'Key developer',about:'Complete a grid of connected arithmetic equations.'}
+];
+// Background and text colour of each featured block
+const LOOK={
+'com.solitarie.classic.card.master.klondike':['#0d5c2a','#fff'],
+'com.mahoji.mahjong.tile.match':['#5b2412','#fff'],
+'com.tile.triple.match.puzzle.game':['#0b569c','#fff'],
+'com.battle67.tapchallenge.sixseven':['#ffc928','#1a1a1a'],
+'com.word.connect.association.puzzle.game':['#ee8079','#2b0b09']
+};
+GAMES.sort((a,b)=>b.updated.localeCompare(a.updated));
+const url=g=>g.ios||`https://play.google.com/store/apps/details?id=${g.id}`;
+const month=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{month:'short',year:'numeric'});
+const trailer=g=>g.yt?`<a href="https://www.youtube.com/watch?v=${g.yt}" aria-label="${g.name} trailer">Trailer</a>`:'';
+document.getElementById('featured').innerHTML=GAMES.filter(g=>g.g==='featured').map((g,i)=>{
+ const [bg,fg]=LOOK[g.id]||['#eee','#1a1a1a'];
+ return `<article class="game${i?'':' lead'}" style="background:${bg};color:${fg}"><div><h2>${g.name}</h2><p class="meta">My role: ${g.role.toLowerCase()}. ${g.dl} downloads.</p><p class="about">${g.about}</p>${g.did?`<ul>${g.did.map(d=>`<li>${d}</li>`).join('')}</ul>`:''}<p class="go"><a href="${url(g)}">Google Play</a>${trailer(g)}</p></div><div class="shots">${[1,2,3].map(n=>`<img src="img/${g.id}-${n}.webp" alt="${g.name}, screenshot ${n}"${i?' loading="lazy"':''}>`).join('')}</div></article>`}).join('');
+document.getElementById('rest').innerHTML=GAMES.filter(g=>g.g!=='featured').map(g=>`<tr><td><div class="name"><img src="${g.icon||`img/${g.id}-icon.webp`}" alt="" loading="lazy"><div><a href="${url(g)}">${g.name}</a><p>${g.about} ${trailer(g)}</p></div></div></td><td>${g.g==='flutter'?'Flutter':'Unity'}</td><td>${g.role}</td><td class="num">${g.dl||g.stat}</td><td class="num when">${month(g.updated)}</td></tr>`).join('');
+
+// Matching game in the header
+{
+ const icons=['com.solitarie.classic.card.master.klondike','com.mahoji.mahjong.tile.match','com.tile.triple.match.puzzle.game','com.battle67.tapchallenge.sixseven','com.word.connect.association.puzzle.game','com.tictactoe.xo.boardgame.puzzle','com.sudokuclassic.brainpuzzle.game','com.ratech.wordfillzy.fillwords'].map(id=>GAMES.find(g=>g.id===id));
+ const spots=[];
+ for(let y=0;y<3;y++)for(let x=0;x<5;x++)spots.push({x,y,z:0});
+ for(let y=0;y<2;y++)for(let x=0;x<4;x++)spots.push({x:x+.5,y:y+.5,z:1});
+ spots.push({x:2,y:1,z:2});
+ const board=document.getElementById('board'),trayEl=document.getElementById('tray'),say=document.getElementById('say');
+ const free=(t,all)=>!all.some(o=>o.z>t.z&&Math.abs(o.x-t.x)<1&&Math.abs(o.y-t.y)<1);
+ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ // Deal by clearing a full board in threes first, so every deal can be won
+ const deal=()=>{for(;;){
+  let left=spots.map(s=>({...s}));const done=[],kinds=shuffle([...icons]);
+  while(left.length){
+   const open=shuffle(left.filter(t=>free(t,left)));if(open.length<3)break;
+   const pick=open.slice(0,3),game=kinds.pop();
+   for(const t of pick){t.game=game;done.push(t)}
+   left=left.filter(t=>!pick.includes(t));
+  }
+  if(!left.length)return done.sort((a,b)=>a.z-b.z);
+ }};
+ let tiles,tray;
+ const pic=(g,alt)=>`<img src="img/${g.id}-icon.webp" alt="${alt}" draggable="false">`;
+ const draw=()=>{
+  const full=tray.length>=7;
+  board.replaceChildren(...tiles.map(t=>{
+   const b=document.createElement('button');
+   b.type='button';b.className='tile';b.style.left=t.x*20+.5+'%';b.style.top=t.y*32.2+'%';
+   b.disabled=full||!free(t,tiles);b.setAttribute('aria-label',t.game.name);b.innerHTML=pic(t.game,'');
+   b.onclick=()=>take(t);return b}));
+  trayEl.replaceChildren(...Array.from({length:7},(_,i)=>{const s=document.createElement('span');if(tray[i])s.innerHTML=pic(tray[i],tray[i].name);return s}));
+  say.textContent=full?'The tray is full.':tiles.length?'Pick three of the same game to clear them. The tray holds seven.':'Cleared. Those were eight of my games.';
+ };
+ const take=t=>{
+  tiles=tiles.filter(o=>o!==t);
+  const at=tray.lastIndexOf(t.game);tray.splice(at<0?tray.length:at+1,0,t.game);
+  if(tray.filter(g=>g===t.game).length===3)tray=tray.filter(g=>g!==t.game);
+  draw();
+ };
+ const start=()=>{tiles=deal();tray=[];draw()};
+ document.getElementById('again').onclick=start;start();
+}
+</script>
+</body>
+</html>

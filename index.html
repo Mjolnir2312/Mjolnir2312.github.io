@@ -96,7 +96,7 @@ footer{padding:28px var(--pad);border-top:1px solid #ddd}
   <h1>Nguyen Tien Manh</h1>
   <p class="job">Unity developer, Hanoi</p>
   <p>For the past three years I have been making puzzle and card games for phones: solitaire, mahjong, tile matching, word games. There are fifteen of them on this page.</p>
-  <p>I was the key developer on thirteen, which together have passed 1.8 million downloads on Google Play. On the other two, Tap Escape and Tap Away, I was in a support role. Each has more than a million downloads.</p>
+  <p>I was the key developer on thirteen of them. On the other two, Tap Escape and Tap Away, I was in a support role.</p>
   <p><a href="mailto:manhbkznguyen@gmail.com">manhbkznguyen@gmail.com</a></p>
  </div>
  <div class="play">
@@ -109,7 +109,7 @@ footer{padding:28px var(--pad);border-top:1px solid #ddd}
 <div class="games" id="featured"></div>
 <section class="rest">
  <h2>Other games</h2>
- <table><thead><tr><th>Game</th><th>Made with</th><th>My role</th><th>Downloads</th><th>Last update</th></tr></thead><tbody id="rest"></tbody></table>
+ <table><thead><tr><th>Game</th><th>Made with</th><th>My role</th><th>Last update</th></tr></thead><tbody id="rest"></tbody></table>
 </section>
 <section class="jobs">
  <h2>Where I have worked</h2>
@@ -129,21 +129,21 @@ footer{padding:28px var(--pad);border-top:1px solid #ddd}
 // Edit games here. "updated" is the last store update; games are listed newest first.
 // g: 'featured' (large block), 'unity' or 'flutter' (table). Optional: did (list), yt (YouTube id), ios (App Store link).
 const GAMES=[
-{g:'featured',id:'com.tile.triple.match.puzzle.game',updated:'2026-12-04',name:'Tile Triple: Match Puzzle Game',dl:'100K+',role:'Key developer',yt:'9-Ms9TQZhao',about:'Match-3 tile puzzle with a 7-slot tray and layered boards.',did:['Built the core loop: tile selection, 7-slot tray, triple matching, and win/lose conditions','Implemented tap input and blocked-tile detection for layered boards','Added boosters and combo effects']},
-{g:'featured',id:'com.solitarie.classic.card.master.klondike',updated:'2026-12-23',name:'Solitaire: Classic Card Master',dl:'100K+',role:'Key developer',yt:'9xSff9L0o3M',about:'Classic Klondike Solitaire with customizable themes.',did:['Built Klondike gameplay with drag-and-drop card movement and rule validation','Built the game UI and the Undo, Hint, and Auto-complete features','Implemented customizable card faces, card backs, and backgrounds','Integrated ads and improved performance and stability']},
-{g:'featured',id:'com.word.connect.association.puzzle.game',updated:'2025-11-28',name:'Word Connect: Fun Association',dl:'10K+',role:'Key developer',about:'Word puzzle where players group related words by category.',did:['Implemented word-grouping and answer-validation logic','Built a level editor for creating and saving levels','Developed the UI and level data system']},
-{g:'unity',id:'com.tictactoe.xo.boardgame.puzzle',updated:'2025-10-10',name:'Tic Tac Toe: 2 Player XO Games',dl:'1M+',role:'Key developer',yt:'JA-xh_6OjJ4',about:'The classic X and O board game for playing with friends and family.'},
-{g:'featured',id:'com.battle67.tapchallenge.sixseven',updated:'2025-12-16',name:'67 Battle: Tap Challenge',dl:'500K+',role:'Key developer',about:'Fast 1v1 tapping battles against bosses.'},
-{g:'unity',id:'com.neo.arrows.escape.arrowout.puzzle.game',updated:'2026-12-03',name:'Tap Escape: Logic Puzzle',dl:'1M+',role:'Support developer',yt:'59OGao6TWiw',about:'Arrow-maze puzzle. I built the in-game shop, integrated in-app purchases, and fixed gameplay and animation bugs.'},
-{g:'unity',id:'com.arrows.escape.puzzle',updated:'2026-11-24',name:'Tap Away: Tap Puzzle Game',dl:'1M+',role:'Support developer',yt:'2NUPxhDn0VY',about:'Minimalist logic puzzle: tap arrows in the right order to clear the grid.'},
-{g:'featured',id:'com.mahoji.mahjong.tile.match',updated:'2026-12-23',name:'Mahjong Match Tile Puzzle Game',dl:'50K+',role:'Key developer',yt:'YYQUXvm4evg',about:'Mahjong Solitaire puzzle with layered boards and special tiles.',did:['Built the core tile-matching gameplay, including free-tile detection and tap input','Implemented Hint, Shuffle, face-down tiles, and frozen tiles','Integrated ads and improved performance and stability']},
-{g:'unity',id:'com.dkt.solitaire.klondike.classic.card.game',updated:'2026-11-11',name:'Solitaire: Klondike Classic',dl:'50K+',role:'Key developer',yt:'TgbwL485KFg',about:'Klondike Solitaire with large, easy-to-read cards.'},
-{g:'unity',id:'com.bamboo.mahjong.find.match.tiles',updated:'2026-11-16',name:'Mahjong: Find & Match Tiles',dl:'10K+',role:'Key developer',yt:'rQas91oeVDA',about:'Pair-matching puzzle with a four-slot tray.'},
-{g:'unity',id:'ios-solitaire',updated:'2025-11-18',icon:'img/ios-solitaire-icon.jpg',name:'Solitaire: Classic Card Games',role:'Key developer',stat:'iOS, rated 4.7',ios:'https://apps.apple.com/us/app/solitaire-classic-card-games/id6476273802',about:'Classic Solitaire for iPhone and iPad.'},
-{g:'flutter',id:'com.sudokuclassic.brainpuzzle.game',updated:'2026-11-09',name:'Sudoku Classic: Brain Puzzle',dl:'1K+',role:'Key developer',yt:'q7EPHWL3Ifo',about:'Classic and Killer Sudoku with daily challenges and six difficulty levels.'},
-{g:'flutter',id:'com.ratech.wordfillzy.fillwords',updated:'2026-10-29',name:'Word Fillzy: Fill the Words',dl:'1K+',role:'Key developer',about:'Find words and fill them into the grid along connected paths.'},
-{g:'flutter',id:'com.ratech.cryptogram.word.puzzle',updated:'2026-10-15',name:'Cipher Word: Cryptogram',dl:'1K+',role:'Key developer',about:'Decode numbered letters into meaningful phrases.'},
-{g:'flutter',id:'com.ratech.mathpuzzle.brain.game',updated:'2026-10-20',name:'Math Puzzle Grid: Brain Games',dl:'500+',role:'Key developer',about:'Complete a grid of connected arithmetic equations.'}
+{g:'featured',id:'com.tile.triple.match.puzzle.game',updated:'2026-12-04',name:'Tile Triple: Match Puzzle Game',role:'Key developer',yt:'9-Ms9TQZhao',about:'Match-3 tile puzzle with a 7-slot tray and layered boards.',did:['Built the core loop: tile selection, 7-slot tray, triple matching, and win/lose conditions','Implemented tap input and blocked-tile detection for layered boards','Added boosters and combo effects']},
+{g:'featured',id:'com.solitarie.classic.card.master.klondike',updated:'2026-12-23',name:'Solitaire: Classic Card Master',role:'Key developer',yt:'9xSff9L0o3M',about:'Classic Klondike Solitaire with customizable themes.',did:['Built Klondike gameplay with drag-and-drop card movement and rule validation','Built the game UI and the Undo, Hint, and Auto-complete features','Implemented customizable card faces, card backs, and backgrounds','Integrated ads and improved performance and stability']},
+{g:'featured',id:'com.word.connect.association.puzzle.game',updated:'2025-11-28',name:'Word Connect: Fun Association',role:'Key developer',about:'Word puzzle where players group related words by category.',did:['Implemented word-grouping and answer-validation logic','Built a level editor for creating and saving levels','Developed the UI and level data system']},
+{g:'unity',id:'com.tictactoe.xo.boardgame.puzzle',updated:'2025-10-10',name:'Tic Tac Toe: 2 Player XO Games',role:'Key developer',yt:'JA-xh_6OjJ4',about:'The classic X and O board game for playing with friends and family.'},
+{g:'featured',id:'com.battle67.tapchallenge.sixseven',updated:'2025-12-16',name:'67 Battle: Tap Challenge',role:'Key developer',about:'Fast 1v1 tapping battles against bosses.'},
+{g:'unity',id:'com.neo.arrows.escape.arrowout.puzzle.game',updated:'2026-12-03',name:'Tap Escape: Logic Puzzle',role:'Support developer',yt:'59OGao6TWiw',about:'Arrow-maze puzzle. I built the in-game shop, integrated in-app purchases, and fixed gameplay and animation bugs.'},
+{g:'unity',id:'com.arrows.escape.puzzle',updated:'2026-11-24',name:'Tap Away: Tap Puzzle Game',role:'Support developer',yt:'2NUPxhDn0VY',about:'Minimalist logic puzzle: tap arrows in the right order to clear the grid.'},
+{g:'featured',id:'com.mahoji.mahjong.tile.match',updated:'2026-12-23',name:'Mahjong Match Tile Puzzle Game',role:'Key developer',yt:'YYQUXvm4evg',about:'Mahjong Solitaire puzzle with layered boards and special tiles.',did:['Built the core tile-matching gameplay, including free-tile detection and tap input','Implemented Hint, Shuffle, face-down tiles, and frozen tiles','Integrated ads and improved performance and stability']},
+{g:'unity',id:'com.dkt.solitaire.klondike.classic.card.game',updated:'2026-11-11',name:'Solitaire: Klondike Classic',role:'Key developer',yt:'TgbwL485KFg',about:'Klondike Solitaire with large, easy-to-read cards.'},
+{g:'unity',id:'com.bamboo.mahjong.find.match.tiles',updated:'2026-11-16',name:'Mahjong: Find & Match Tiles',role:'Key developer',yt:'rQas91oeVDA',about:'Pair-matching puzzle with a four-slot tray.'},
+{g:'unity',id:'ios-solitaire',updated:'2025-11-18',icon:'img/ios-solitaire-icon.jpg',name:'Solitaire: Classic Card Games',role:'Key developer',ios:'https://apps.apple.com/us/app/solitaire-classic-card-games/id6476273802',about:'Classic Solitaire for iPhone and iPad.'},
+{g:'flutter',id:'com.sudokuclassic.brainpuzzle.game',updated:'2026-11-09',name:'Sudoku Classic: Brain Puzzle',role:'Key developer',yt:'q7EPHWL3Ifo',about:'Classic and Killer Sudoku with daily challenges and six difficulty levels.'},
+{g:'flutter',id:'com.ratech.wordfillzy.fillwords',updated:'2026-10-29',name:'Word Fillzy: Fill the Words',role:'Key developer',about:'Find words and fill them into the grid along connected paths.'},
+{g:'flutter',id:'com.ratech.cryptogram.word.puzzle',updated:'2026-10-15',name:'Cipher Word: Cryptogram',role:'Key developer',about:'Decode numbered letters into meaningful phrases.'},
+{g:'flutter',id:'com.ratech.mathpuzzle.brain.game',updated:'2026-10-20',name:'Math Puzzle Grid: Brain Games',role:'Key developer',about:'Complete a grid of connected arithmetic equations.'}
 ];
 // Background and text colour of each featured block
 const LOOK={
@@ -159,8 +159,8 @@ const month=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{month:'short',ye
 const trailer=g=>g.yt?`<a href="https://www.youtube.com/watch?v=${g.yt}" aria-label="${g.name} trailer">Trailer</a>`:'';
 document.getElementById('featured').innerHTML=GAMES.filter(g=>g.g==='featured').map((g,i)=>{
  const [bg,fg]=LOOK[g.id]||['#eee','#1a1a1a'];
- return `<article class="game${i?'':' lead'}" style="background:${bg};color:${fg}"><div><h2>${g.name}</h2><p class="meta">My role: ${g.role.toLowerCase()}. ${g.dl} downloads.</p><p class="about">${g.about}</p>${g.did?`<ul>${g.did.map(d=>`<li>${d}</li>`).join('')}</ul>`:''}<p class="go"><a href="${url(g)}">Google Play</a>${trailer(g)}</p></div><div class="shots">${[1,2,3].map(n=>`<img src="img/${g.id}-${n}.webp" alt="${g.name}, screenshot ${n}"${i?' loading="lazy"':''}>`).join('')}</div></article>`}).join('');
-document.getElementById('rest').innerHTML=GAMES.filter(g=>g.g!=='featured').map(g=>`<tr><td><div class="name"><img src="${g.icon||`img/${g.id}-icon.webp`}" alt="" loading="lazy"><div><a href="${url(g)}">${g.name}</a><p>${g.about} ${trailer(g)}</p></div></div></td><td>${g.g==='flutter'?'Flutter':'Unity'}</td><td>${g.role}</td><td class="num">${g.dl||g.stat}</td><td class="num when">${month(g.updated)}</td></tr>`).join('');
+ return `<article class="game${i?'':' lead'}" style="background:${bg};color:${fg}"><div><h2>${g.name}</h2><p class="meta">My role: ${g.role.toLowerCase()}</p><p class="about">${g.about}</p>${g.did?`<ul>${g.did.map(d=>`<li>${d}</li>`).join('')}</ul>`:''}<p class="go"><a href="${url(g)}">Google Play</a>${trailer(g)}</p></div><div class="shots">${[1,2,3].map(n=>`<img src="img/${g.id}-${n}.webp" alt="${g.name}, screenshot ${n}"${i?' loading="lazy"':''}>`).join('')}</div></article>`}).join('');
+document.getElementById('rest').innerHTML=GAMES.filter(g=>g.g!=='featured').map(g=>`<tr><td><div class="name"><img src="${g.icon||`img/${g.id}-icon.webp`}" alt="" loading="lazy"><div><a href="${url(g)}">${g.name}</a><p>${g.about} ${trailer(g)}</p></div></div></td><td>${g.g==='flutter'?'Flutter':'Unity'}</td><td>${g.role}</td><td class="num when">${month(g.updated)}</td></tr>`).join('');
 
 // Matching game in the header
 {
